@@ -1,0 +1,314 @@
+:root {
+    --primary-yellow: #ffcc00;
+    --dark-yellow: #ccaa00;
+    --bg-dark: #0a0a0d;
+    --text-light: #ffffff;
+    --glass-bg: rgba(255, 204, 0, 0.1);
+    --glass-border: rgba(255, 204, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Elements */
+.cosmos-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0d 100%);
+}
+
+.stars {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: starsRotate 100s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes starsRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.moving-earth-3d {
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 50px rgba(255, 204, 0, 0.2));
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.2));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 60px rgba(255, 204, 0, 0.4));
+    }
+}
+
+/* Astrology Symbols Floating */
+.astrology-symbols {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.symbol {
+    position: absolute;
+    font-size: 2rem;
+    color: var(--primary-yellow);
+    opacity: 0.3;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.3;
+    }
+
+    90% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main Container */
+.app-container {
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    z-index: 10;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+.glow-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--primary-yellow);
+    text-shadow: 0 0 30px rgba(255, 204, 0, 0.8), 0 0 60px rgba(255, 204, 0, 0.4);
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #ffd700;
+    margin-top: 0.5rem;
+}
+
+/* Glassmorphism Cards */
+.glassmorphism {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.input-card {
+    transition: transform 0.3s ease;
+}
+
+.input-card:hover {
+    transform: translateY(-5px);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--primary-yellow);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    color: white;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-yellow);
+}
+
+.btn-predict {
+    width: 100%;
+    background: linear-gradient(45deg, var(--primary-yellow), #ff9900);
+    border: none;
+    padding: 1rem;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+}
+
+.btn-predict:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.6);
+}
+
+/* Result Card */
+.result-card {
+    margin-top: 2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+#greeting {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+}
+
+.zodiac-info {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.zodiac-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.prediction-text {
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    height: 40px;
+    margin-bottom: 2rem;
+}
+
+.bar {
+    width: 5px;
+    background: var(--primary-yellow);
+    border-radius: 5px;
+    height: 10px;
+}
+
+.playing .bar {
+    animation: equalize 1s infinite alternate;
+}
+
+.playing .bar:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.playing .bar:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.playing .bar:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+@keyframes equalize {
+    0% {
+        height: 10px;
+    }
+
+    100% {
+        height: 40px;
+    }
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid var(--primary-yellow);
+    color: var(--primary-yellow);
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-reset:hover {
+    background: var(--primary-yellow);
+    color: #000;
+}
+
+footer {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
